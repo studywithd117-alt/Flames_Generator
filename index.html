@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FLAMES Generator 🔥</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #0a0f14, #000);
+  color: #d7f9ff;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  width: 360px;
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(0,255,255,.06);
+  border: 1px solid rgba(0,255,255,.2);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  position: relative;
+}
+
+.checking .container {
+  animation: breatheGlow 3s ease-in-out infinite;
+}
+
+.checking .container::after {
+  content:"";
+  position:absolute;
+  left:0;
+  width:100%;
+  height:35%;
+  background: linear-gradient(to bottom, transparent, rgba(0,255,255,.15), transparent);
+  animation: scanLine 4s linear infinite;
+}
+
+h1 {
+  color:#8ffaff;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+input {
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid rgba(0,255,255,.3);
+  background:#020b10;
+  color:#e6fdff;
+}
+
+button {
+  width:100%;
+  margin-top:16px;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  background: linear-gradient(135deg,#2dd4d4,#1aa3a3);
+  background-size:200% auto;
+  color:#001414;
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.checking button {
+  animation: shimmer 1.2s linear infinite;
+}
+
+#resetBtn {
+  display: none;
+  margin-top:10px;
+  background: linear-gradient(135deg,#444,#222);
+  color:#e6fdff;
+}
+
+.progress {
+  margin-top: 12px;
+  height: 6px;
+  background: rgba(0,255,255,.15);
+  border-radius: 10px;
+  overflow: hidden;
+  display: none;
+}
+
+.checking .progress {
+  display: block;
+}
+
+.progress span {
+  height: 100%;
+  width: 40%;
+  display: block;
+  background: linear-gradient(90deg, transparent, cyan, transparent);
+  animation: progressMove 1.2s linear infinite;
+}
+
+.result {
+  margin-top:22px;
+  min-height:50px;
+}
+
+.loading {
+  font-style:italic;
+}
+
+.loading::after {
+  content:"";
+  animation:dots 1.5s steps(1) infinite;
+}
+
+.final {
+  font-size:24px;
+  font-weight:700;
+  animation: fadeUp .4s ease;
+}
+
+.bg{
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,255,255,0.08), transparent 60%),
+              radial-gradient(circle at 20% 20%, rgba(0,255,255,0.06), transparent 50%),
+              radial-gradient(circle at 80% 30%, rgba(0,255,255,0.05), transparent 55%),
+              radial-gradient(circle at 50% 80%, rgba(0,255,255,0.05), transparent 55%);
+  animation: bgMove 12s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes bgMove {
+  0% { transform: translate(0, 0) scale(1); filter: blur(0); }
+  50% { transform: translate(-15px, 15px) scale(1.03); filter: blur(1px); }
+  100% { transform: translate(0, 0) scale(1); filter: blur(0); }
+}
+
+@keyframes breatheGlow {
+  0%,100% { box-shadow: 0 0 20px rgba(0,255,255,.08); }
+  50% { box-shadow: 0 0 40px rgba(0,255,255,.18); }
+}
+
+@keyframes scanLine {
+  0% { top:-40%; opacity:0; }
+  30% { opacity:.25; }
+  100% { top:140%; opacity:0; }
+}
+
+@keyframes shimmer {
+  0% { background-position:-200%; }
+  100% { background-position:200%; }
+}
+
+@keyframes progressMove {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(6px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes dots {
+  0% { content:""; }
+  33% { content:"."; }
+  66% { content:".."; }
+  100% { content:"..."; }
+}
+</style>
+</head>
+
+<body>
+<div class="bg"></div>
+<div class="container">
+  <h1> FLAMES GENERATOR </h1>
+  <input id="name1" placeholder="First name">
+  <input id="name2" placeholder="Second name">
+  <button id="btn" onclick="calculateFlames()">Check Relationship</button>
+  <button id="resetBtn" onclick="resetFlames()">Reset</button>
+  <div class="progress"><span></span></div>
+  <div id="result" class="result"></div>
+</div>
+
+<script>
+const sarcasticMessages = [
+  "Consulting the universe",
+  "Counting letters carefully",
+  "Asking FLAMES for approval",
+  "Running emotional algorithms",
+  "Brace yourself"
+];
+
+window.onload = () => {
+  localStorage.clear();
+};
+
+function calculateFlames() {
+  if (!name1.value || !name2.value) return alert("Enter both names");
+
+  document.body.classList.add("checking");
+  btn.disabled = true;
+  btn.textContent = "Checking…";
+
+  result.className = "result loading";
+  let i = 0;
+  result.textContent = sarcasticMessages[i];
+
+  const msgLoop = setInterval(() => {
+    i = (i + 1) % sarcasticMessages.length;
+    result.textContent = sarcasticMessages[i];
+  }, 1700);
+
+  setTimeout(() => {
+    clearInterval(msgLoop);
+    document.body.classList.remove("checking");
+    btn.disabled = false;
+    btn.textContent = "Check Relationship";
+    let a = name1.value.toLowerCase().replace(/\s/g,"").split("");
+    let b = name2.value.toLowerCase().replace(/\s/g,"").split("");
+
+    for (let i=0;i<a.length;i++){
+      for (let j=0;j<b.length;j++){
+        if (a[i] === b[j]) {
+          a.splice(i,1);
+          b.splice(j,1);
+          i--;
+          break;
+        }
+      }
+    }
+
+    let count = a.length + b.length;
+    let flames = ["F","L","A","M","E","S"];
+    let pos = 0;
+    while (flames.length > 1) {
+      pos = (pos + count - 1) % flames.length;
+      flames.splice(pos,1);
+    }
+    const map = {
+      F:"Friends 🤝",
+      L:"Love ❤️",
+      A:"Affection 💕",
+      M:"Marriage 💍",
+      E:"Enemy 😈",
+      S:"Siblings 👨‍👩‍👧‍👦"
+    };
+    const finalText = "Relationship: " + map[flames[0]];
+    result.className = "result final";
+    result.textContent = finalText;
+
+    resetBtn.style.display = "block";
+  }, 8000);
+}
+
+function resetFlames() {
+  name1.value = "";
+  name2.value = "";
+  result.textContent = "";
+  result.className = "result";
+
+  btn.disabled = false;
+  btn.textContent = "Check Relationship";
+
+  document.body.classList.remove("checking");
+  resetBtn.style.display = "none";
+}
+</script>
+</body>
+</html>
